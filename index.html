@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>결혼합니다 💐</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Gowun+Batang:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #b08968;
+            --primary-light: #ddb892;
+            --bg: #faf6f1;
+            --text: #3d3229;
+            --text-light: #7a6b5d;
+            --accent: #e8d5c4;
+            --white: #ffffff;
+            --divider: #e0d5c9;
+        }
+
+        body {
+            font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Hero Section ── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, #f5ebe0 0%, #faf6f1 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b08968' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 30px;
+        }
+
+        .hero-date-top {
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-names {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: 6px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .hero-names .amp {
+            display: block;
+            font-size: 20px;
+            color: var(--primary);
+            margin: 5px 0;
+            letter-spacing: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-top: 30px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-light);
+            font-size: 12px;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary-light);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ── Sections ── */
+        section {
+            padding: 60px 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background: var(--primary-light);
+            margin: 0 auto 30px;
+        }
+
+        /* ── Greeting ── */
+        .greeting {
+            background: var(--white);
+            border-top: 1px solid var(--divider);
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .greeting-text {
+            text-align: center;
+            font-size: 15px;
+            line-height: 2.2;
+            color: var(--text);
+            font-weight: 300;
+        }
+
+        .greeting-text p {
+            margin-bottom: 20px;
+        }
+
+        .parents-info {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            line-height: 2;
+            color: var(--text-light);
+        }
+
+        .parents-info .parent-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .parents-info .dot {
+            color: var(--primary-light);
+        }
+
+        /* ── Photo Gallery ── */
+        .gallery {
+            background: var(--bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 4px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--accent);
+            border-radius: 2px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        .gallery-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--accent);
+            border-radius: 8px;
+            color: var(--primary);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* ── Calendar ── */
+        .calendar-section {
+            background: var(--white);
+            border-top: 1px solid var(--divider);
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .calendar-date-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-date-display .year-month {
+            font-size: 18px;
+            color: var(--text);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .calendar-date-display .time {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .calendar {
+            max-width: 320px;
+            margin: 0 auto 30px;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--divider);
+            margin-bottom: 10px;
+        }
+
+        .calendar-header span:first-child {
+            color: #c0392b;
+        }
+
+        .calendar-body {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 4px 0;
+        }
+
+        .calendar-day {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .calendar-day.sunday {
+            color: #c0392b;
+        }
+
+        .calendar-day.saturday {
+            color: #2980b9;
+        }
+
+        .calendar-day.today {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        .calendar-day.empty {
+            visibility: hidden;
+        }
+
+        .dday-counter {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .dday-counter .count {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 500;
+            margin: 0 4px;
+        }
+
+        /* ── Location ── */
+        .location-section {
+            background: var(--bg);
+        }
+
+        .location-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .location-name {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .location-address {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .transport-info {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .transport-item {
+            margin-bottom: 20px;
+        }
+
+        .transport-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .transport-label {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .transport-detail {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ── Account ── */
+        .account-section {
+            background: var(--white);
+            border-top: 1px solid var(--divider);
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .account-message {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 2;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .account-group {
+            margin-bottom: 20px;
+        }
+
+        .account-group-title {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .account-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-info {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .account-info .bank {
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:active {
+            background: var(--text);
+        }
+
+        .accordion-toggle {
+            display: block;
+            width: 100%;
+            background: none;
+            border: 1px solid var(--divider);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .accordion-toggle:active {
+            background: var(--bg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-content.open {
+            max-height: 500px;
+        }
+
+        /* ── RSVP / Guestbook ── */
+        .rsvp-section {
+            background: var(--bg);
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .rsvp-btn {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid var(--primary);
+            background: var(--white);
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .rsvp-btn:active,
+        .rsvp-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .rsvp-btn svg {
+            display: block;
+            margin: 0 auto 6px;
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--text);
+            color: var(--accent);
+        }
+
+        .footer-names {
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .footer-date {
+            font-size: 13px;
+            color: var(--text-light);
+            letter-spacing: 2px;
+        }
+
+        /* ── Floating Share Button ── */
+        .share-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(176, 137, 104, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .share-float:active {
+            transform: scale(0.9);
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 13px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 200;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── Flower decorations ── */
+        .flower-top, .flower-bottom {
+            text-align: center;
+            font-size: 24px;
+            color: var(--primary-light);
+            letter-spacing: 8px;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <p class="hero-date-top">2 0 2 6 . 0 5 . 2 3</p>
+            <div class="hero-names">
+                신랑이름
+                <span class="amp">&amp;</span>
+                신부이름
+            </div>
+            <p class="hero-subtitle">
+                서로를 비추는 따뜻한 빛이 되어<br>
+                하나의 길을 걸어가려 합니다
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Greeting -->
+    <section class="greeting">
+        <p class="section-title">I N V I T A T I O N</p>
+        <div class="divider"></div>
+        <div class="greeting-text">
+            <p>
+                서로 다른 두 사람이 만나<br>
+                같은 곳을 바라보며<br>
+                함께 걸어가려 합니다.
+            </p>
+            <p>
+                저희 두 사람이 사랑의 이름으로<br>
+                지금부터 하나가 되려 합니다.<br>
+                오셔서 축복해 주시면<br>
+                더없는 기쁨으로 간직하겠습니다.
+            </p>
+        </div>
+        <div class="parents-info">
+            <div class="parent-line">
+                <span>신랑아버지</span>
+                <span class="dot">·</span>
+                <span>신랑어머니</span>
+                <span>의 아들</span>
+                <span style="font-weight:500; color:var(--text);">신랑</span>
+            </div>
+            <div class="parent-line">
+                <span>신부아버지</span>
+                <span class="dot">·</span>
+                <span>신부어머니</span>
+                <span>의 딸</span>
+                <span style="font-weight:500; color:var(--text);">신부</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+        <p class="section-title">G A L L E R Y</p>
+        <div class="divider"></div>
+        <div class="gallery-placeholder">
+            📷<br><br>
+            이곳에 사진을 넣어주세요<br>
+            <span style="font-size:12px; color:var(--text-light);">images 폴더에 photo1.jpg ~ photo6.jpg를 넣으면 자동 표시됩니다</span>
+        </div>
+    </section>
+
+    <!-- Calendar -->
+    <section class="calendar-section">
+        <p class="section-title">C A L E N D A R</p>
+        <div class="divider"></div>
+        <div class="calendar-date-display">
+            <p class="year-month">2026년 5월 23일 토요일</p>
+            <p class="time">오후 1시 30분</p>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <div class="dday-counter" id="dday"></div>
+    </section>
+
+    <!-- Location -->
+    <section class="location-section">
+        <p class="section-title">L O C A T I O N</p>
+        <div class="divider"></div>
+        <div class="location-info">
+            <p class="location-name">○○웨딩홀 ○층 ○○홀</p>
+            <p class="location-address">
+                서울특별시 ○○구 ○○로 123<br>
+                (지하철 ○호선 ○○역 ○번 출구 도보 5분)
+            </p>
+        </div>
+        <div class="map-placeholder" id="map">
+            🗺️ 지도 영역<br>
+            <span style="font-size:12px;">(카카오맵/네이버맵 API 연동 가능)</span>
+        </div>
+        <div class="transport-info">
+            <div class="transport-item">
+                <p class="transport-label">🚇 지하철</p>
+                <p class="transport-detail">○호선 ○○역 ○번 출구에서 도보 5분</p>
+            </div>
+            <div class="transport-item">
+                <p class="transport-label">🚌 버스</p>
+                <p class="transport-detail">○○ 정류장 하차 (간선: 000, 지선: 0000)</p>
+            </div>
+            <div class="transport-item">
+                <p class="transport-label">🚗 자가용</p>
+                <p class="transport-detail">건물 지하 주차장 이용 (2시간 무료)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account -->
+    <section class="account-section">
+        <p class="section-title">M A R I E D</p>
+        <div class="divider"></div>
+        <p class="account-message">
+            축하의 마음을 전해주시면<br>
+            감사히 잘 쓰겠습니다.
+        </p>
+
+        <button class="accordion-toggle" onclick="toggleAccordion('groom-account')">
+            신랑측 계좌번호 보기
+        </button>
+        <div class="accordion-content" id="groom-account">
+            <div style="padding-top: 12px;">
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신랑이름)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신랑 아버지)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신랑 어머니)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="height: 12px;"></div>
+
+        <button class="accordion-toggle" onclick="toggleAccordion('bride-account')">
+            신부측 계좌번호 보기
+        </button>
+        <div class="accordion-content" id="bride-account">
+            <div style="padding-top: 12px;">
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신부이름)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신부 아버지)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-info">
+                        <span class="bank">○○은행</span><br>
+                        000-0000-0000-00 (신부 어머니)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('000-0000-0000-00')">복사</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-section">
+        <p class="section-title">R . S . V . P</p>
+        <div class="divider"></div>
+        <div class="rsvp-buttons">
+            <a href="tel:010-0000-0000" class="rsvp-btn" style="text-decoration:none;">
+                📞<br>신랑에게<br>연락하기
+            </a>
+            <a href="tel:010-0000-0000" class="rsvp-btn" style="text-decoration:none;">
+                📞<br>신부에게<br>연락하기
+            </a>
+        </div>
+        <div class="rsvp-buttons">
+            <a href="sms:010-0000-0000" class="rsvp-btn" style="text-decoration:none;">
+                💌<br>신랑에게<br>메시지
+            </a>
+            <a href="sms:010-0000-0000" class="rsvp-btn" style="text-decoration:none;">
+                💌<br>신부에게<br>메시지
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p class="footer-names">신랑 ♥ 신부</p>
+        <p class="footer-date">2026. 05. 23. SAT PM 1:30</p>
+    </div>
+
+    <!-- Share Button -->
+    <button class="share-float" onclick="shareInvitation()" title="공유하기">
+        ↗
+    </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ── Calendar ──
+        function renderCalendar() {
+            const year = 2026, month = 5, weddingDay = 23;
+            const firstDay = new Date(year, month - 1, 1).getDay();
+            const lastDate = new Date(year, month, 0).getDate();
+
+            const header = `
+                <div class="calendar-header">
+                    <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                </div>
+            `;
+
+            let body = '<div class="calendar-body">';
+            for (let i = 0; i < firstDay; i++) {
+                body += '<span class="calendar-day empty">0</span>';
+            }
+            for (let d = 1; d <= lastDate; d++) {
+                const dow = (firstDay + d - 1) % 7;
+                let cls = 'calendar-day';
+                if (d === weddingDay) cls += ' today';
+                else if (dow === 0) cls += ' sunday';
+                else if (dow === 6) cls += ' saturday';
+                body += `<span class="${cls}">${d}</span>`;
+            }
+            body += '</div>';
+
+            document.getElementById('calendar').innerHTML = header + body;
+        }
+
+        function updateDday() {
+            const wedding = new Date(2026, 4, 23, 13, 30);
+            const now = new Date();
+            const diff = Math.ceil((wedding - now) / (1000 * 60 * 60 * 24));
+            const el = document.getElementById('dday');
+            if (diff > 0) {
+                el.innerHTML = `결혼식까지 <span class="count">D-${diff}</span>`;
+            } else if (diff === 0) {
+                el.innerHTML = `<span class="count">오늘 결혼합니다! 🎉</span>`;
+            } else {
+                el.innerHTML = `결혼한 지 <span class="count">${Math.abs(diff)}일</span> 되었습니다 💕`;
+            }
+        }
+
+        renderCalendar();
+        updateDday();
+
+        // ── Scroll animation ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // ── Accordion ──
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('open');
+        }
+
+        // ── Copy account ──
+        function copyAccount(account) {
+            navigator.clipboard.writeText(account.replace(/-/g, '')).then(() => {
+                showToast('계좌번호가 복사되었습니다');
+            }).catch(() => {
+                // fallback
+                const ta = document.createElement('textarea');
+                ta.value = account;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('계좌번호가 복사되었습니다');
+            });
+        }
+
+        // ── Share ──
+        function shareInvitation() {
+            const shareData = {
+                title: '결혼식에 초대합니다',
+                text: '신랑 ♥ 신부\n2026년 5월 23일 토요일 오후 1시 30분\n○○웨딩홀',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData);
+            } else {
+                navigator.clipboard.writeText(
+                    shareData.text + '\n' + shareData.url
+                ).then(() => showToast('링크가 복사되었습니다'));
+            }
+        }
+
+        // ── Toast ──
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+    </script>
+</body>
+</html>
