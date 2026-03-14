@@ -617,11 +617,11 @@
     <!-- Hero -->
     <div class="hero">
         <div class="hero-content">
-            <p class="hero-date-top">2 0 2 6 . 0 5 . 2 3</p>
+            <p class="hero-date-top">2 0 2 6 . 0 9 . 1 9</p>
             <div class="hero-names">
-                신랑이름
+                이재성
                 <span class="amp">&amp;</span>
-                신부이름
+                류소연
             </div>
             <p class="hero-subtitle">
                 서로를 비추는 따뜻한 빛이 되어<br>
@@ -687,8 +687,8 @@
         <p class="section-title">C A L E N D A R</p>
         <div class="divider"></div>
         <div class="calendar-date-display">
-            <p class="year-month">2026년 5월 23일 토요일</p>
-            <p class="time">오후 1시 30분</p>
+            <p class="year-month">2026년 9월 19일 토요일</p>
+            <p class="time">오후 2시 30분</p>
         </div>
         <div class="calendar" id="calendar"></div>
         <div class="dday-counter" id="dday"></div>
@@ -699,10 +699,10 @@
         <p class="section-title">L O C A T I O N</p>
         <div class="divider"></div>
         <div class="location-info">
-            <p class="location-name">○○웨딩홀 ○층 ○○홀</p>
+            <p class="location-name">울산JW웨딩홀</p>
             <p class="location-address">
-                서울특별시 ○○구 ○○로 123<br>
-                (지하철 ○호선 ○○역 ○번 출구 도보 5분)
+                울산광역시<br>
+                울산JW웨딩홀
             </p>
         </div>
         <div class="map-placeholder" id="map">
@@ -819,8 +819,8 @@
 
     <!-- Footer -->
     <div class="footer">
-        <p class="footer-names">신랑 ♥ 신부</p>
-        <p class="footer-date">2026. 05. 23. SAT PM 1:30</p>
+        <p class="footer-names">이재성 ♥ 류소연</p>
+        <p class="footer-date">2026. 09. 19. SAT PM 2:30</p>
     </div>
 
     <!-- Share Button -->
@@ -834,7 +834,7 @@
     <script>
         // ── Calendar ──
         function renderCalendar() {
-            const year = 2026, month = 5, weddingDay = 23;
+            const year = 2026, month = 9, weddingDay = 19;
             const firstDay = new Date(year, month - 1, 1).getDay();
             const lastDate = new Date(year, month, 0).getDate();
 
@@ -862,7 +862,7 @@
         }
 
         function updateDday() {
-            const wedding = new Date(2026, 4, 23, 13, 30);
+            const wedding = new Date(2026, 8, 19, 14, 30);
             const now = new Date();
             const diff = Math.ceil((wedding - now) / (1000 * 60 * 60 * 24));
             const el = document.getElementById('dday');
@@ -915,7 +915,7 @@
         function shareInvitation() {
             const shareData = {
                 title: '결혼식에 초대합니다',
-                text: '신랑 ♥ 신부\n2026년 5월 23일 토요일 오후 1시 30분\n○○웨딩홀',
+                text: '이재성 ♥ 류소연\n2026년 9월 19일 토요일 오후 2시 30분\n울산JW웨딩홀',
                 url: window.location.href
             };
 
